@@ -1,0 +1,11 @@
+# dsh-janus profile patch layer (~/.dsh/profiles/web/cordis.patch.yml)
+- insert:
+    - id: janus
+      name: 'dsh-janus'
+      config:
+        cdpHost: '127.0.0.1'
+        cdpPort: 9222
+        deliveryMode: 'background'
+        maxStubChars: 160
+        enableVisionBypass: true
+        enableRiskGate: true

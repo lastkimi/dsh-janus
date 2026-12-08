@@ -1,0 +1,44 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Run full test suite (unit, CDP WebSocket, Cordis plugin, adversarial)
+        run: bun test
+
+      - name: Run 5-gate quantitative rubric harness
+        run: bun run benchmarks/rubric-harness.ts
+
+      - name: Run zero-dependency static import audit and bundle check
+        run: bun run scripts/typecheck-bundle.ts
+
+      - name: Build Node.js ESM plugin and CLI into lib/
+        run: bun run scripts/build-lib.ts
+
+      - name: Verify built Node.js CLI doctor and rubric gates
+        run: |
+          node lib/cli.js doctor --json
+          node lib/cli.js rubric --json

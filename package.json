@@ -1,0 +1,60 @@
+{
+  "name": "dsh-janus",
+  "version": "0.1.0",
+  "private": false,
+  "type": "module",
+  "license": "MIT",
+  "description": "Zero-drift MCP KV-Cache shield, Dual-Channel Chrome CDP Computer Use (1-turn PTC + 0 focus steals), Vision-Bypass gateway & atomic RL rollback plugin for DeepSeek Harness (dsh).",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lastkimi/dsh-janus.git"
+  },
+  "homepage": "https://github.com/lastkimi/dsh-janus",
+  "bugs": {
+    "url": "https://github.com/lastkimi/dsh-janus/issues"
+  },
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "dsh-janus": "./lib/cli.js"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "README.zh.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "deepseek",
+    "deepseek-harness",
+    "dsh",
+    "dsh-plugin",
+    "cordis",
+    "mcp",
+    "computer-use",
+    "chrome-devtools-protocol",
+    "kv-cache",
+    "agentic-rl"
+  ],
+  "engines": {
+    "bun": ">=1.1.0",
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "scripts": {
+    "test": "bun test",
+    "typecheck-bundle": "bun run scripts/typecheck-bundle.ts",
+    "rubric": "bun run benchmarks/rubric-harness.ts",
+    "build": "bun run scripts/build-lib.ts",
+    "cli": "bun run packages/dsh-plugin/src/cli.ts",
+    "doctor": "bun run packages/dsh-plugin/src/cli.ts doctor"
+  }
+}
